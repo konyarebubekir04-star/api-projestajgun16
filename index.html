@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Envanter Yonetimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Envanter Yonetimi</h1>
+
+    <!-- UYARI BARI -->
+    <div id="uyariBar" class="uyari-bar">
+        <span class="uyari-simge">!</span>
+        <span class="uyari-mesaj" id="uyariMesaj">Kritik stok seviyesinde urunler var!</span>
+        <span class="uyari-detay" id="uyariDetay"></span>
+        <button class="uyari-kapat" onclick="this.parentElement.classList.remove('goster')">x</button>
+    </div>
+
+    <div id="message"></div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard" id="dashboard">
+        <div class="kart">
+            <div class="etiket">Toplam Urun Cesidi</div>
+            <div class="sayi" id="toplamUrun">0</div>
+        </div>
+        <div class="kart">
+            <div class="etiket">Toplam Stok Adedi</div>
+            <div class="sayi" id="toplamStok">0</div>
+        </div>
+        <div class="kart kart-maliyet">
+            <div class="etiket">Toplam Envanter Maliyeti</div>
+            <div class="sayi" id="toplamMaliyet">0 TL</div>
+        </div>
+        <div class="kart kart-kritik">
+            <div class="etiket">Kritik Stokta Olan Urunler</div>
+            <div class="sayi" id="kritikStok">0</div>
+        </div>
+        <div class="kart kart-max">
+            <div class="etiket">En Pahali Urun</div>
+            <div class="sayi" id="enPahali">-</div>
+        </div>
+        <div class="kart kart-min">
+            <div class="etiket">En Ucuz Urun</div>
+            <div class="sayi" id="enUcuz">-</div>
+        </div>
+    </div>
+
+    <!-- URUN EKLEME -->
+    <div class="form-group">
+        <input type="text" id="productName" placeholder="Urun Adi">
+        <input type="number" id="productPrice" placeholder="Fiyat">
+        <input type="number" id="productStock" placeholder="Stok">
+        <input type="number" id="productKritik" placeholder="Kritik Stok" value="5">
+        <select id="productCategory"><option value="">Kategori Secin</option></select>
+        <button class="btn btn-add" onclick="window.app.urunEkle()">Ekle</button>
+    </div>
+
+    <!-- KATEGORI -->
+    <div class="category-section">
+        <h3>Kategori Yonetimi</h3>
+        <div style="display:flex;gap:10px;margin-bottom:10px;">
+            <input type="text" id="categoryName" placeholder="Yeni Kategori" style="flex:1;padding:10px;border:2px solid #e0e0e0;border-radius:6px;">
+            <button class="btn btn-category" onclick="window.app.kategoriEkle()">Kategori Ekle</button>
+        </div>
+        <div id="categoryList" class="category-list"></div>
+    </div>
+
+    <!-- FILTRE -->
+    <div class="filter-area">
+        <label>Ara:</label>
+        <input type="text" id="searchInput" placeholder="Urun adina gore ara..." oninput="window.app.filtrele()">
+        <label>Kategori:</label>
+        <select id="categoryFilter" onchange="window.app.filtrele()">
+            <option value="">Tum Kategoriler</option>
+        </select>
+        <span class="sonuc-sayisi" id="sonucSayisi">Toplam: 0 urun</span>
+        <button class="btn btn-rapor" onclick="window.app.csvIndir()">Rapor Indir</button>
+    </div>
+
+    <!-- URUN LISTESI -->
+    <h2>Urunler</h2>
+    <table>
+        <thead><tr><th>ID</th><th>Urun Adi</th><th>Kategori</th><th>Fiyat</th><th>Stok</th><th>Kritik Stok</th><th>Stok Islem</th><th>Islemler</th></tr></thead>
+        <tbody id="productList"></tbody>
+    </table>
+</div>
+
+<!-- MODAL -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header"><h2>Duzenle</h2><span class="modal-close" onclick="window.app.modalKapat()">&times;</span></div>
+        <div class="modal-body">
+            <input type="hidden" id="editId">
+            <input type="text" id="editName" placeholder="Urun Adi">
+            <input type="number" id="editPrice" placeholder="Fiyat">
+            <input type="number" id="editStock" placeholder="Stok">
+            <input type="number" id="editKritik" placeholder="Kritik Stok">
+            <select id="editCategory"><option value="">Kategori Secin</option></select>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-cancel" onclick="window.app.modalKapat()">Iptal</button>
+            <button class="btn btn-save" onclick="window.app.urunGuncelle()">Kaydet</button>
+        </div>
+    </div>
+</div>
+
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dom.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
